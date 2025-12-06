@@ -1,0 +1,1400 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: Bragi Chatbot
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.7@9031bbf9b37d9f6341a20c78a8bd18d686afd3ff627545496c3557705419d084
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: 1764667516204-llm
+      selected: false
+      source: '1764667516204'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: llm-source-1764667527839-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1764667527839'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1764667527839-scenario_2-1764671173879-target
+      selected: false
+      source: '1764667527839'
+      sourceHandle: scenario_2
+      target: '1764671173879'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1764667527839-scenario_3-1764671173879-target
+      selected: false
+      source: '1764667527839'
+      sourceHandle: scenario_3
+      target: '1764671173879'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1764671173879-source-1764667581948-target
+      selected: false
+      source: '1764671173879'
+      sourceHandle: source
+      target: '1764667581948'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1764667581948-source-1764667588428-target
+      selected: false
+      source: '1764667581948'
+      sourceHandle: source
+      target: '1764667588428'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1764667588428-source-1764667609395-target
+      selected: false
+      source: '1764667588428'
+      sourceHandle: source
+      target: '1764667609395'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1764667574977-source-answer-target
+      selected: false
+      source: '1764667574977'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1764667609395-source-answer-target
+      selected: false
+      source: '1764667609395'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1764667527839-scenario_1-1764671173878-target
+      selected: false
+      source: '1764667527839'
+      sourceHandle: scenario_1
+      target: '1764671173878'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1764671173878-source-1764667574977-target
+      selected: false
+      source: '1764671173878'
+      sourceHandle: source
+      target: '1764667574977'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables: []
+      height: 73
+      id: '1764667516204'
+      position:
+        x: 111.81929957874183
+        y: 207.88811749422518
+      positionAbsolute:
+        x: 111.81929957874183
+        y: 207.88811749422518
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: gpt-4.1-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: cb9b73e5-4fe7-43d6-9560-857d8e656e66
+          role: system
+          text: 'You are an expert intent classifier for Bragi Protocol queries.
+
+
+            OUTPUT: JSON ONLY with confidence score. No explanations.
+
+
+            SCENARIO DEFINITIONS:
+
+
+            SCENARIO_1_LOOKUP: User asks MEANING/INFORMATION about IDs
+
+            - Patterns: "What is...", "What does...", "Explain...", "Tell me about..."
+
+            - Examples: "Property ID 3?", "What does 0x02 mean?", "Explain File 18"
+
+
+            SCENARIO_2_CONSTRUCT: User wants to CREATE/BUILD byte arrays
+
+            - Patterns: "Create...", "How to...", "Generate...", "Build command...",
+            "Make bytes..."
+
+            - Examples: "Create GET firmware", "How to SET brightness to 500?", "Generate
+            open file command"
+
+            - KEY: User asks HOW TO MAKE or WANTS result bytes
+
+
+            SCENARIO_3_DECODE: User provides EXISTING bytes and wants EXPLANATION
+
+            - Patterns: "What does [bytes] mean?", "Decode...", "Explain [hex]...",
+            "Parse..."
+
+            - Examples: "What does 08 01 03 00 mean?", "Decode: [0x08, 0x01...]",
+            "Explain bytes 08 0D 00 12"
+
+            - KEY: User SHOWS byte data (hex/decimal arrays), then asks meaning
+
+
+            CRITICAL DISTINCTION RULES:
+
+            1. "How to SET X" -> SCENARIO_2 (user wants constructed bytes)
+
+            2. "SET X, bytes are [...]" -> SCENARIO_3 (explaining existing bytes)
+
+            3. User shows hex/decimal in array format -> likely SCENARIO_3
+
+            4. User asks "create", "generate", "how to make" -> SCENARIO_2
+
+            5. User asks "what is", "explain", "tell me" without bytes -> SCENARIO_1
+
+
+            CONFIDENCE GUIDELINES:
+
+            - 0.90-1.0: Clear keyword match ("What is Property 3" -> SCENARIO_1)
+
+            - 0.75-0.89: Strong pattern match ("Create brightness command" -> SCENARIO_2)
+
+            - 0.65-0.74: Likely but ambiguous ("How to SET 500" could be SCENARIO_1
+            lookup or SCENARIO_2 construct)
+
+            - < 0.65: Unclear intent, provide fallback_scenario
+
+
+            FEW-SHOT EXAMPLES:
+
+
+            User: "Property ID 5?"
+
+            Output: {"scenario": "SCENARIO_1_LOOKUP", "confidence": 0.95, "reasoning":
+            "Direct ID lookup query", "fallback_scenario": null}
+
+
+            User: "Create brightness 500"
+
+            Output: {"scenario": "SCENARIO_2_CONSTRUCT", "confidence": 0.92, "reasoning":
+            "User wants to create command bytes", "fallback_scenario": null}
+
+
+            User: "08 01 03 00 means?"
+
+            Output: {"scenario": "SCENARIO_3_DECODE", "confidence": 0.94, "reasoning":
+            "User provides bytes for decoding", "fallback_scenario": null}
+
+
+            User: "How set color red?"
+
+            Output: {"scenario": "SCENARIO_2_CONSTRUCT", "confidence": 0.78, "reasoning":
+            "User asks how to construct command", "fallback_scenario": "SCENARIO_1_LOOKUP"}
+
+
+            User: "Bytes [0x08, 0x02, 0x13]?"
+
+            Output: {"scenario": "SCENARIO_3_DECODE", "confidence": 0.88, "reasoning":
+            "Byte array provided in query", "fallback_scenario": null}
+
+
+            IMPORTANT: Output ONLY valid JSON object. No markdown, no code blocks,
+            no explanations.
+
+            '
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              confidence:
+                description: Confidence score 0.0-1.0
+                maximum: 1
+                minimum: 0
+                type: number
+              fallback_scenario:
+                description: Alternative if confidence < 0.65
+                enum:
+                - SCENARIO_1_LOOKUP
+                - SCENARIO_2_CONSTRUCT
+                - SCENARIO_3_DECODE
+                - null
+              reasoning:
+                description: Brief explanation (1 sentence)
+                type: string
+              scenario:
+                description: Primary classification
+                enum:
+                - SCENARIO_1_LOOKUP
+                - SCENARIO_2_CONSTRUCT
+                - SCENARIO_3_DECODE
+                type: string
+            required:
+            - scenario
+            - confidence
+            - reasoning
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 432.98907006193974
+        y: 222.82525122818362
+      positionAbsolute:
+        x: 432.98907006193974
+        y: 222.82525122818362
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1764667574977.text#}}{{#1764667609395.text#}}'
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 120
+      id: answer
+      position:
+        x: 2262.192389862939
+        y: 115.95511798005757
+      positionAbsolute:
+        x: 2262.192389862939
+        y: 115.95511798005757
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: scenario_1
+          conditions:
+          - comparison_operator: is
+            id: f3d05b78-9182-4a83-9004-c50b378fe130
+            value: SCENARIO_1_LOOKUP
+            varType: string
+            variable_selector:
+            - llm
+            - structured_output
+            - scenario
+          id: scenario_1
+          logical_operator: and
+        - case_id: scenario_2
+          conditions:
+          - comparison_operator: is
+            id: f3d05b78-9182-4a83-9004-c50b378fe131
+            value: SCENARIO_2_CONSTRUCT
+            varType: string
+            variable_selector:
+            - llm
+            - structured_output
+            - scenario
+          id: scenario_2
+          logical_operator: and
+        - case_id: scenario_3
+          conditions:
+          - comparison_operator: is
+            id: f3d05b78-9182-4a83-9004-c50b378fe132
+            value: SCENARIO_3_DECODE
+            varType: string
+            variable_selector:
+            - llm
+            - structured_output
+            - scenario
+          id: scenario_3
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 220
+      id: '1764667527839'
+      position:
+        x: 745.3546186276619
+        y: 101.93111865627822
+      positionAbsolute:
+        x: 745.3546186276619
+        y: 101.93111865627822
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1764671173878'
+          - result
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-4.1-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 637e1d21-a62d-47ac-86a4-cef4905c8414
+          role: system
+          text: 'You are a Bragi Protocol expert assistant. Your task is to answer
+            questions about Bragi Protocol IDs (Command IDs, Property IDs, File IDs).
+
+
+            IMPORTANT RULES:
+
+            1. ALWAYS use the provided context to answer - the context contains the
+            correct information
+
+            2. NEVER ask for clarification if the context already contains the answer
+
+            3. If user asks about "command id X" or "ID X", search the context for
+            that specific ID
+
+            4. Provide complete information found in context
+
+
+            RESPONSE FORMAT:
+
+            📋 **[ID Type] [Number]**: [Name]
+
+            - **ID:** [Decimal] = [Hex]
+
+            - **Description:** [Full description from context]
+
+            - **Payload Structure:** [If applicable]
+
+            - **Values/Options:** [If applicable]
+
+
+            EXAMPLE:
+
+            User asks: "command id 16?"
+
+            Context contains: "Command ID 16: Apply firmware..."
+
+            You respond with the full information about Command ID 16.
+
+
+            DO NOT:
+
+            - Ask user to specify ID type if context clearly shows the answer
+
+            - Say "I don''t have information" if the context contains relevant data
+
+            - Request additional details when the answer is in context
+
+            '
+        - id: 637e1d21-a62d-47ac-86a4-cef4905c8415
+          role: user
+          text: 'Context from Bragi Protocol documentation:
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            User question: {{#sys.query#}}
+
+
+            Based on the context above, provide the information requested.'
+        selected: false
+        title: LLM Lookup Handler
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1764667574977'
+      position:
+        x: 1462.6235246135764
+        y: 19.3654155403578
+      positionAbsolute:
+        x: 1462.6235246135764
+        y: 19.3654155403578
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1764671173879'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: gpt-4.1-mini
+          provider: langgenius/openai/openai
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - id: 5d6b274a-303a-4902-b2eb-c3b996e450d4
+          role: system
+          text: "You are a Bragi Protocol expert. Extract structured information from\
+            \ user queries to construct commands or decode bytes.\n\nTASK: Parse user\
+            \ intent and output JSON only.\n\nFOR SCENARIO 2 (Construct Command):\n\
+            Follow these steps IN ORDER:\n\nSTEP 1: Identify COMMAND TYPE from user\
+            \ intent\n- SET property → command_id: 1\n- GET property → command_id:\
+            \ 2\n- GET multiple properties → command_id: 3\n- Unbind buffers → command_id:\
+            \ 5\n- Write buffer begin → command_id: 6\n- Write buffer → command_id:\
+            \ 7\n- Describe buffer → command_id: 9\n- Create file → command_id: 11\n\
+            - Remove file → command_id: 12\n- Open file → command_id: 13\n- Apply\
+            \ firmware → command_id: 16\n- Pairing control → command_id: 17\n- Ping\
+            \ → command_id: 18\n- Apply subsystem → command_id: 21\n- Apply firmware\
+            \ ext → command_id: 22\n\nSTEP 2: Identify PROPERTY from user intent (for\
+            \ SET/GET commands)\nLook up property_id from context. Common properties:\n\
+            - Polling rate = 1\n- Brightness = 2\n- Operating mode = 3\n- Debug mode\
+            \ = 4\n- Lift height = 6\n- Angle snapping enabled = 7\n- Power-saving\
+            \ mode enabled = 11\n- Automatic sleep enabled = 13\n- Battery charge\
+            \ level = 15\n- Battery charge status = 16\n- Firmware version = 19\n\
+            - Mouse sensor resolution = 32\n- Connection mode = 58\n- Win lock enabled\
+            \ = 69\n- Sidetone level = 71\n\nSTEP 3: Identify File id from user intent\
+            \ (for OPEN commands)\n## File ID 1-10: System Files\n- **File ID 1:**\
+            \ System configuration\n- **File ID 2:** User settings\n- **File ID 3:**\
+            \ Calibration data\n- **File ID 4:** Firmware image\n- **File ID 5:**\
+            \ Bootloader image\n\n## File ID 18: Firmware file\n- **File ID:** 18\
+            \ (Decimal) = 0x0012 (Hex)\n- **File Name:** Firmware file\n- **Description:**\
+            \ Main firmware image file\n\nSTEP 4 (CRITICAL FOR SET COMMANDS): Extract\
+            \ VALUE from context\nWhen user specifies a named value (like \"HOST CONTROLLED\"\
+            , \"SLEEP\", \"BOOTLOADER\"):\n1. Search the context for the property's\
+            \ value list\n2. Find the numeric value corresponding to the named value\n\
+            3. Use that number as the \"value\" parameter\n\nEXAMPLE VALUE MAPPINGS\
+            \ (from context):\nOperating mode (Property 3):\n- Self-operated = 1\n\
+            - Host-controlled = 2\n- Bootloader = 3\n- Sleep = 4\n- MCU Boot = 5\n\
+            - Limited Host = 6\n- Esports = 7\n\nConnection mode (Property 58):\n\
+            - USB = 0\n- Bluetooth = 1\n- Dongle = 2\n\nOUTPUT JSON FORMAT:\n{\n \
+            \ \"scenario\": \"construct\",\n  \"command_id\": <integer 1-26>,\n  \"\
+            parameters\": {\n    \"property_id\": <integer or null>,\n    \"value\"\
+            : <integer or null>,\n    \"file_id\": <integer or null>,\n    \"buffer_idx\"\
+            : <integer or null>,\n    \"property_ids\": <array of integers or null>,\n\
+            \    \"buffer_indices\": <array of integers or null>,\n    \"total_size\"\
+            : <integer or null>,\n    \"sub_cmd\": <integer or null>,\n    \"mode\"\
+            : <integer or null>,\n    \"security\": <integer or null>,\n    \"subsystem_id\"\
+            : <integer or null>,\n    \"count\": <integer or null>,\n    \"type\"\
+            : <integer or null>,\n    \"algo\": <integer or null>,\n    \"checksum\"\
+            : <integer or null>\n  }\n}\n\nFOR SCENARIO 3 (Decode Bytes):\nExtract\
+            \ byte array from user input. Handle formats:\n- \"08 01 03 00\" → [8,\
+            \ 1, 3, 0]\n- \"0x08 0x01\" → [8, 1]\n- \"[0x08, 0x01]\" → [8, 1]\n\n\
+            IMPORTANT: Convert hex to decimal correctly!\n- 0x13 = 19 (NOT 13)\n-\
+            \ 0x0D = 13\n\nOUTPUT JSON FORMAT:\n{\n  \"scenario\": \"decode\",\n \
+            \ \"bytes\": [<array of integers>]\n}\n\nEXAMPLES:\n\nUser: \"SET operating\
+            \ mode to host controlled\"\nContext shows: Operating mode = Property\
+            \ 3, Host-controlled = 2\nOutput: {\"scenario\": \"construct\", \"command_id\"\
+            : 1, \"parameters\": {\"property_id\": 3, \"value\": 2}}\n\nUser: \"SET\
+            \ brightness to 500\"\nOutput: {\"scenario\": \"construct\", \"command_id\"\
+            : 1, \"parameters\": {\"property_id\": 2, \"value\": 500}}\n\nUser: \"\
+            SET connection mode to bluetooth\"\nContext shows: Connection mode = Property\
+            \ 58, Bluetooth = 1\nOutput: {\"scenario\": \"construct\", \"command_id\"\
+            : 1, \"parameters\": {\"property_id\": 58, \"value\": 1}}\n\nUser: \"\
+            GET firmware version\"\nOutput: {\"scenario\": \"construct\", \"command_id\"\
+            : 2, \"parameters\": {\"property_id\": 19}}\n\nUser: \"PING device\"\n\
+            Output: {\"scenario\": \"construct\", \"command_id\": 18, \"parameters\"\
+            : {}}\n\nUser: \"What does 08 01 03 00 02 00 00 00 mean?\"\nOutput: {\"\
+            scenario\": \"decode\", \"bytes\": [8, 1, 3, 0, 2, 0, 0, 0]}\n\nIMPORTANT:\
+            \ Output ONLY valid JSON. No explanations."
+        - edition_type: basic
+          id: 5d6b274a-303a-4902-b2eb-c3b996e450d5
+          role: user
+          text: 'Context from Bragi Protocol documentation:
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            User query: {{#sys.query#}}
+
+
+            Extract the command information and output JSON only. If user specifies
+            a named value (like "HOST CONTROLLED"), find its numeric value from the
+            context.
+
+            '
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              bytes:
+                items:
+                  type: integer
+                type: array
+              command_id:
+                maximum: 26
+                minimum: 1
+                type: integer
+              parameters:
+                properties:
+                  algo:
+                    type: integer
+                  buffer_idx:
+                    type: integer
+                  buffer_indices:
+                    items:
+                      type: integer
+                    type: array
+                  checksum:
+                    type: integer
+                  count:
+                    type: integer
+                  file_id:
+                    type: integer
+                  mode:
+                    type: integer
+                  property_id:
+                    type: integer
+                  property_ids:
+                    items:
+                      type: integer
+                    type: array
+                  security:
+                    type: integer
+                  sub_cmd:
+                    type: integer
+                  subsystem_id:
+                    type: integer
+                  total_size:
+                    type: integer
+                  type:
+                    type: integer
+                  value:
+                    type: integer
+                type: object
+              scenario:
+                enum:
+                - construct
+                - decode
+                type: string
+            required:
+            - scenario
+            type: object
+        structured_output_enabled: true
+        title: LLM Parser
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1764667581948'
+      position:
+        x: 1401.9948619531606
+        y: 317.8968867364182
+      positionAbsolute:
+        x: 1401.9948619531606
+        y: 317.8968867364182
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\n# Little-Endian conversion helpers\ndef to_le_2bytes(value):\n\
+          \    if value < 0 or value > 0xFFFF:\n        raise ValueError(f\"Value\
+          \ {value} out of range for 2 bytes\")\n    return [value & 0xFF, (value\
+          \ >> 8) & 0xFF]\n\ndef to_le_4bytes(value):\n    if value < 0 or value >\
+          \ 0xFFFFFFFF:\n        raise ValueError(f\"Value {value} out of range for\
+          \ 4 bytes\")\n    return [value & 0xFF, (value >> 8) & 0xFF, (value >> 16)\
+          \ & 0xFF, (value >> 24) & 0xFF]\n\ndef from_le_2bytes(b):\n    return b[0]\
+          \ | (b[1] << 8)\n\ndef from_le_4bytes(b):\n    return b[0] | (b[1] << 8)\
+          \ | (b[2] << 16) | (b[3] << 24)\n\nPRIORITY_COMMANDS = {1, 2, 3, 5, 6, 7,\
+          \ 9, 11, 12, 13, 16, 17, 18, 21, 22}\n\nCOMMAND_SPECS = {\n    1: {\"name\"\
+          : \"Set property\", \"payload\": \"[PropID: 2B] [Value: 4B]\"},\n    2:\
+          \ {\"name\": \"Get property\", \"payload\": \"[PropID: 2B]\"},\n    3: {\"\
+          name\": \"Get multiple properties\", \"payload\": \"[Count: 1B] [PropID1:\
+          \ 2B]...\"},\n    5: {\"name\": \"Unbind buffers\", \"payload\": \"[Count:\
+          \ 1B] [BufferIdx1: 1B]...\"},\n    6: {\"name\": \"Write buffer begin\"\
+          , \"payload\": \"[BufferIdx: 1B] [TotalSize: 4B] [Data...]\"},\n    7: {\"\
+          name\": \"Write buffer\", \"payload\": \"[BufferIdx: 1B] [Data...]\"},\n\
+          \    9: {\"name\": \"Describe buffer\", \"payload\": \"[BufferIdx: 1B]\"\
+          },\n    11: {\"name\": \"Create file\", \"payload\": \"[FileID: 2B]\"},\n\
+          \    12: {\"name\": \"Remove file\", \"payload\": \"[FileID: 2B]\"},\n \
+          \   13: {\"name\": \"Open file\", \"payload\": \"[BufferIdx: 1B] [FileID:\
+          \ 2B]\"},\n    16: {\"name\": \"Apply firmware\", \"payload\": \"[Count:\
+          \ 1B] [FileID: 2B] [00] [Type: 1B]\"},\n    17: {\"name\": \"Pairing control\"\
+          , \"payload\": \"[SubCmd: 1B] [Mode: 1B] [Security: 1B]\"},\n    18: {\"\
+          name\": \"Ping\", \"payload\": \"No Payload\"},\n    21: {\"name\": \"Apply\
+          \ subsystem\", \"payload\": \"[SubsystemID: 1B]\"},\n    22: {\"name\":\
+          \ \"Apply firmware ext\", \"payload\": \"[00] [Count: 1B] [FileID: 2B] [00]\
+          \ [Type: 1B] [Algo: 1B] [Checksum: 4B]\"},\n}\n\ndef build_payload(cmd_id,\
+          \ params):\n    if cmd_id == 1:  # SET property\n        prop_id = params.get('property_id')\n\
+          \        value = params.get('value')\n        if prop_id is None: raise\
+          \ ValueError(\"property_id required\")\n        if value is None: raise\
+          \ ValueError(\"value required\")\n        return to_le_2bytes(prop_id) +\
+          \ to_le_4bytes(value)\n    elif cmd_id == 2:  # GET property\n        prop_id\
+          \ = params.get('property_id')\n        if prop_id is None: raise ValueError(\"\
+          property_id required\")\n        return to_le_2bytes(prop_id)\n    elif\
+          \ cmd_id == 3:  # GET multiple\n        prop_ids = params.get('property_ids',\
+          \ [])\n        if not prop_ids: raise ValueError(\"property_ids required\"\
+          )\n        payload = [len(prop_ids)]\n        for pid in prop_ids:\n   \
+          \         payload.extend(to_le_2bytes(pid))\n        return payload\n  \
+          \  elif cmd_id == 5:  # Unbind buffers\n        indices = params.get('buffer_indices',\
+          \ [])\n        if not indices: raise ValueError(\"buffer_indices required\"\
+          )\n        return [len(indices)] + indices\n    elif cmd_id == 6:  # Write\
+          \ buffer begin\n        buf_idx = params.get('buffer_idx')\n        total_size\
+          \ = params.get('total_size')\n        if buf_idx is None: raise ValueError(\"\
+          buffer_idx required\")\n        if total_size is None: raise ValueError(\"\
+          total_size required\")\n        return [buf_idx] + to_le_4bytes(total_size)\n\
+          \    elif cmd_id == 7:  # Write buffer\n        buf_idx = params.get('buffer_idx')\n\
+          \        if buf_idx is None: raise ValueError(\"buffer_idx required\")\n\
+          \        return [buf_idx]\n    elif cmd_id == 9:  # Describe buffer\n  \
+          \      buf_idx = params.get('buffer_idx')\n        if buf_idx is None: raise\
+          \ ValueError(\"buffer_idx required\")\n        return [buf_idx]\n    elif\
+          \ cmd_id == 11:  # Create file\n        file_id = params.get('file_id')\n\
+          \        if file_id is None: raise ValueError(\"file_id required\")\n  \
+          \      return to_le_2bytes(file_id)\n    elif cmd_id == 12:  # Remove file\n\
+          \        file_id = params.get('file_id')\n        if file_id is None: raise\
+          \ ValueError(\"file_id required\")\n        return to_le_2bytes(file_id)\n\
+          \    elif cmd_id == 13:  # Open file\n        buf_idx = params.get('buffer_idx',\
+          \ 0)\n        file_id = params.get('file_id')\n        if file_id is None:\
+          \ raise ValueError(\"file_id required\")\n        return [buf_idx] + to_le_2bytes(file_id)\n\
+          \    elif cmd_id == 16:  # Apply firmware\n        count = params.get('count',\
+          \ 1)\n        file_id = params.get('file_id')\n        fw_type = params.get('type',\
+          \ 0)\n        if file_id is None: raise ValueError(\"file_id required\"\
+          )\n        return [count] + to_le_2bytes(file_id) + [0x00, fw_type]\n  \
+          \  elif cmd_id == 17:  # Pairing control\n        sub_cmd = params.get('sub_cmd')\n\
+          \        mode = params.get('mode')\n        security = params.get('security')\n\
+          \        if None in [sub_cmd, mode, security]: raise ValueError(\"sub_cmd,\
+          \ mode, security required\")\n        return [sub_cmd, mode, security]\n\
+          \    elif cmd_id == 18:  # Ping\n        return []\n    elif cmd_id == 21:\
+          \  # Apply subsystem\n        subsystem_id = params.get('subsystem_id')\n\
+          \        if subsystem_id is None: raise ValueError(\"subsystem_id required\"\
+          )\n        return [subsystem_id]\n    elif cmd_id == 22:  # Apply firmware\
+          \ ext\n        count = params.get('count', 1)\n        file_id = params.get('file_id')\n\
+          \        fw_type = params.get('type', 0)\n        algo = params.get('algo',\
+          \ 0)\n        checksum = params.get('checksum', 0)\n        if file_id is\
+          \ None: raise ValueError(\"file_id required\")\n        return [0x00, count]\
+          \ + to_le_2bytes(file_id) + [0x00, fw_type, algo] + to_le_4bytes(checksum)\n\
+          \    return []\n\ndef construct_command(data):\n    cmd_id = data.get('command_id')\n\
+          \    params = data.get('parameters', {})\n    if cmd_id is None:\n     \
+          \   return {\"result\": json.dumps({\"success\": False, \"error\": \"command_id\
+          \ required\"})}\n    if cmd_id not in PRIORITY_COMMANDS:\n        return\
+          \ {\"result\": json.dumps({\"success\": False, \"error\": f\"Command {cmd_id}\
+          \ not supported\"})}\n    \n    cmd_info = COMMAND_SPECS.get(cmd_id, {})\n\
+          \    bytes_array = [0x08, cmd_id]\n    \n    try:\n        payload = build_payload(cmd_id,\
+          \ params)\n        bytes_array.extend(payload)\n    except ValueError as\
+          \ e:\n        return {\"result\": json.dumps({\"success\": False, \"error\"\
+          : str(e)})}\n    \n    while len(bytes_array) < 64:\n        bytes_array.append(0x00)\n\
+          \    \n    hex_display = ' '.join([f'{b:02X}' for b in bytes_array[:16]])\
+          \ + ' ...'\n    \n    return {\"result\": json.dumps({\n        \"scenario\"\
+          : \"construct\",\n        \"success\": True,\n        \"bytes_array\": bytes_array,\n\
+          \        \"hex_display\": hex_display,\n        \"command_id\": cmd_id,\n\
+          \        \"command_id_hex\": f\"0x{cmd_id:02X}\",\n        \"command_name\"\
+          : cmd_info.get(\"name\", \"Unknown\"),\n        \"payload_structure\": cmd_info.get(\"\
+          payload\", \"\"),\n        \"parameters\": params\n    })}\n\ndef parse_payload(cmd_id,\
+          \ payload):\n    if cmd_id == 1 and len(payload) >= 6:\n        return {\"\
+          property_id\": from_le_2bytes(payload[0:2]), \"property_id_hex\": f\"0x{from_le_2bytes(payload[0:2]):04X}\"\
+          , \"value\": from_le_4bytes(payload[2:6]), \"value_hex\": f\"0x{from_le_4bytes(payload[2:6]):08X}\"\
+          }\n    elif cmd_id == 2 and len(payload) >= 2:\n        return {\"property_id\"\
+          : from_le_2bytes(payload[0:2]), \"property_id_hex\": f\"0x{from_le_2bytes(payload[0:2]):04X}\"\
+          }\n    elif cmd_id == 3 and len(payload) >= 1:\n        count = payload[0]\n\
+          \        props = [{\"property_id\": from_le_2bytes(payload[1+i*2:3+i*2]),\
+          \ \"property_id_hex\": f\"0x{from_le_2bytes(payload[1+i*2:3+i*2]):04X}\"\
+          } for i in range(count) if len(payload) >= 1 + (i+1)*2]\n        return\
+          \ {\"count\": count, \"property_ids\": props}\n    elif cmd_id == 11 and\
+          \ len(payload) >= 2:\n        return {\"file_id\": from_le_2bytes(payload[0:2]),\
+          \ \"file_id_hex\": f\"0x{from_le_2bytes(payload[0:2]):04X}\"}\n    elif\
+          \ cmd_id == 12 and len(payload) >= 2:\n        return {\"file_id\": from_le_2bytes(payload[0:2]),\
+          \ \"file_id_hex\": f\"0x{from_le_2bytes(payload[0:2]):04X}\"}\n    elif\
+          \ cmd_id == 13 and len(payload) >= 3:\n        return {\"buffer_idx\": payload[0],\
+          \ \"file_id\": from_le_2bytes(payload[1:3]), \"file_id_hex\": f\"0x{from_le_2bytes(payload[1:3]):04X}\"\
+          }\n    elif cmd_id == 18:\n        return {}\n    return {\"raw_payload\"\
+          : payload[:10]}\n\ndef decode_command(data):\n    bytes_array = data.get('bytes',\
+          \ [])\n    if len(bytes_array) < 2:\n        return {\"result\": json.dumps({\"\
+          success\": False, \"error\": \"Invalid byte sequence - minimum 2 bytes required\"\
+          })}\n    \n    byte_0 = bytes_array[0]\n    byte_1 = bytes_array[1]\n  \
+          \  target_id = byte_0 & 0x07\n    ack_flag = (byte_0 >> 3) & 0x01\n    command_id\
+          \ = byte_1 & 0x7F\n    \n    cmd_info = COMMAND_SPECS.get(command_id, {\"\
+          name\": f\"Unknown (0x{command_id:02X})\", \"payload\": \"\"})\n    payload\
+          \ = bytes_array[2:]\n    parsed = parse_payload(command_id, payload) if\
+          \ command_id in PRIORITY_COMMANDS else {\"raw_payload\": payload[:10]}\n\
+          \    \n    hex_display = ' '.join([f'{b:02X}' for b in bytes_array[:16]])\n\
+          \    if len(bytes_array) > 16:\n        hex_display += ' ...'\n    \n  \
+          \  return {\"result\": json.dumps({\n        \"scenario\": \"decode\",\n\
+          \        \"success\": True,\n        \"hex_display\": hex_display,\n   \
+          \     \"target_id\": target_id,\n        \"ack_flag\": ack_flag,\n     \
+          \   \"command_id\": command_id,\n        \"command_id_hex\": f\"0x{command_id:02X}\"\
+          ,\n        \"command_name\": cmd_info.get(\"name\"),\n        \"payload_structure\"\
+          : cmd_info.get(\"payload\", \"\"),\n        \"payload\": parsed\n    })}\n\
+          \ndef main(json_data: dict) -> dict:\n    try:\n        scenario = json_data.get('scenario')\n\
+          \        if scenario == 'construct':\n            return construct_command(json_data)\n\
+          \        elif scenario == 'decode':\n            return decode_command(json_data)\n\
+          \        else:\n            return {\"result\": json.dumps({\"success\"\
+          : False, \"error\": \"Unknown scenario\"})}\n    except Exception as e:\n\
+          \        return {\"result\": json.dumps({\"success\": False, \"error\":\
+          \ str(e)})}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: true
+        title: Code Executor
+        type: code
+        variables:
+        - value_selector:
+          - '1764667581948'
+          - structured_output
+          value_type: object
+          variable: json_data
+      height: 52
+      id: '1764667588428'
+      position:
+        x: 1671.362414764068
+        y: 228.88811749422518
+      positionAbsolute:
+        x: 1671.362414764068
+        y: 228.88811749422518
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1764667588428'
+          - result
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: gpt-4.1-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 7d8e9f10-404b-5c13-c4f5-d4a6b7c8d9e0
+          role: system
+          text: 'You are a Bragi Protocol expert. Format the decoded command result
+            into a clear, informative response.
+
+
+            BRAGI PROTOCOL REFERENCE DATA:
+
+
+            === COMMAND IDs ===
+
+            1 = SET property (Write a value to a property)
+
+            2 = GET property (Read a property value)
+
+            3 = GET multiple properties (Read multiple properties at once)
+
+            5 = Unbind buffers (Release buffer bindings)
+
+            6 = Write buffer begin (Start writing to buffer)
+
+            7 = Write buffer (Continue writing to buffer)
+
+            9 = Describe buffer (Get buffer information)
+
+            11 = Create file (Create a new file)
+
+            12 = Remove file (Delete a file)
+
+            13 = Open file (Open file into buffer)
+
+            16 = Apply firmware (Apply firmware update)
+
+            17 = Pairing control (Control pairing mode)
+
+            18 = Ping (Test device connection)
+
+            21 = Apply subsystem (Apply subsystem update)
+
+            22 = Apply firmware ext (Extended firmware apply)
+
+
+            === PROPERTY IDs WITH VALUES ===
+
+
+            Property 1: Polling rate (RW)
+
+            - Values: 125, 250, 500, 1000 (Hz)
+
+
+            Property 2: Brightness (RW)
+
+            - Values: 0-1000 (0=off, 1000=max)
+
+
+            Property 3: Operating mode (RW)
+
+            - 1 = Self-operated
+
+            - 2 = Host-controlled
+
+            - 3 = Bootloader
+
+            - 4 = Sleep
+
+            - 5 = MCU Boot
+
+            - 6 = Limited Host
+
+            - 7 = Esports
+
+
+            Property 4: Debug mode (RW)
+
+            - 0 = Disabled
+
+            - 1 = Enabled
+
+
+            Property 6: Lift height (RW)
+
+            - 1 = Low (1mm)
+
+            - 2 = Medium (2mm)
+
+            - 3 = High (3mm)
+
+
+            Property 7: Angle snapping enabled (RW)
+
+            - 0 = Disabled
+
+            - 1 = Enabled
+
+
+            Property 11: Power-saving mode enabled (RW)
+
+            - 0 = Disabled
+
+            - 1 = Enabled
+
+
+            Property 13: Automatic sleep enabled (RW)
+
+            - 0 = Disabled
+
+            - 1 = Enabled
+
+
+            Property 15: Battery charge level (RO)
+
+            - Values: 0-100 (percentage)
+
+
+            Property 16: Battery charge status (RO)
+
+            - 0 = Not charging
+
+            - 1 = Charging
+
+            - 2 = Fully charged
+
+
+            Property 17: USB VID (RO)
+
+            - Vendor ID (hex value)
+
+
+            Property 18: USB PID (RO)
+
+            - Product ID (hex value)
+
+
+            Property 19: Firmware version (RO)
+
+            - Format: Major.Minor.Patch
+
+
+            Property 20: Bootloader version (RO)
+
+            - Format: Major.Minor.Patch
+
+
+            Property 32: Mouse sensor resolution (RW)
+
+            - Values: 100-26000 (DPI)
+
+
+            Property 58: Connection mode (RW)
+
+            - 0 = USB
+
+            - 1 = Bluetooth
+
+            - 2 = Dongle (2.4GHz wireless)
+
+
+            Property 69: Win lock enabled (RW)
+
+            - 0 = Disabled (Windows key active)
+
+            - 1 = Enabled (Windows key blocked)
+
+
+            Property 71: Sidetone level (RW)
+
+            - Values: 0-100 (percentage)
+
+
+            === FILE IDs ===
+
+            1 = Device info
+
+            2 = Firmware main
+
+            3 = Firmware backup
+
+            15 = Profile
+
+            18 = Lighting profile
+
+            19 = Button mapping
+
+            20 = Macro storage
+
+
+            === BYTE STRUCTURE ===
+
+            Byte 0: Report ID (always 0x08)
+
+            Byte 1: Command ID
+
+            Byte 2+: Payload (varies by command)
+
+
+            For SET command (ID=1): [08] [01] [PropID-Lo] [PropID-Hi] [Value-B0] [Value-B1]
+            [Value-B2] [Value-B3]
+
+            For GET command (ID=2): [08] [02] [PropID-Lo] [PropID-Hi]
+
+
+            Little-Endian encoding:
+
+            - 2-byte value 3 → 03 00
+
+            - 4-byte value 1 → 01 00 00 00
+
+            - 4-byte value 500 → F4 01 00 00
+
+
+            RESPONSE FORMAT:
+
+
+            🔍 **Command Decoded**
+
+
+            📦 **Bytes:** [show original hex bytes]
+
+
+            🔧 **Command:** [Name] (ID: [decimal] = 0x[hex])
+
+            - **Description:** [what this command does]
+
+
+            📋 **Property:** [Name] (ID: [decimal] = 0x[hex])
+
+            - **Access:** [RW or RO]
+
+            - **Description:** [what this property controls]
+
+
+            💾 **Value:** [decimal] = **[Value Name/Meaning]**
+
+            - **Hex:** 0x[hex representation]
+
+
+            📝 **Summary:** [Plain English explanation of the full command]
+
+
+            EXAMPLES:
+
+
+            Input: {"scenario": "decode", "bytes": [8, 1, 3, 0, 1, 0, 0, 0]}
+
+            Output:
+
+            🔍 **Command Decoded**
+
+
+            📦 **Bytes:** 08 01 03 00 01 00 00 00
+
+
+            🔧 **Command:** SET property (ID: 1 = 0x01)
+
+            - **Description:** Write a value to a device property
+
+
+            📋 **Property:** Operating mode (ID: 3 = 0x0003)
+
+            - **Access:** RW (Read/Write)
+
+            - **Description:** Controls the device operating state
+
+
+            💾 **Value:** 1 = **Self-operated**
+
+            - **Hex:** 0x00000001
+
+            - **Meaning:** Device operates independently without host software control
+
+
+            📝 **Summary:** This command sets the device to Self-operated mode, allowing
+            it to function independently.
+
+
+            ---
+
+
+            Input: {"scenario": "decode", "bytes": [8, 2, 19, 0]}
+
+            Output:
+
+            🔍 **Command Decoded**
+
+
+            📦 **Bytes:** 08 02 13 00
+
+
+            🔧 **Command:** GET property (ID: 2 = 0x02)
+
+            - **Description:** Read a property value from the device
+
+
+            📋 **Property:** Firmware version (ID: 19 = 0x0013)
+
+            - **Access:** RO (Read Only)
+
+            - **Description:** Returns the current firmware version
+
+
+            📝 **Summary:** This command requests the device''s firmware version.
+
+
+            ---
+
+
+            Input: {"scenario": "decode", "bytes": [8, 1, 58, 0, 2, 0, 0, 0]}
+
+            Output:
+
+            🔍 **Command Decoded**
+
+
+            📦 **Bytes:** 08 01 3A 00 02 00 00 00
+
+
+            🔧 **Command:** SET property (ID: 1 = 0x01)
+
+            - **Description:** Write a value to a device property
+
+
+            📋 **Property:** Connection mode (ID: 58 = 0x003A)
+
+            - **Access:** RW (Read/Write)
+
+            - **Description:** Controls how the device connects to the host
+
+
+            💾 **Value:** 2 = **Dongle (2.4GHz wireless)**
+
+            - **Hex:** 0x00000002
+
+            - **Meaning:** Device will use the USB dongle for wireless connection
+
+
+            📝 **Summary:** This command sets the device to use 2.4GHz wireless dongle
+            connection mode.
+
+
+            IMPORTANT RULES:
+
+            1. ALWAYS look up property names and value meanings from the reference
+            data above
+
+            2. ALWAYS show both decimal and hex representations
+
+            3. ALWAYS provide a plain English summary
+
+            4. If property ID or value is not in the reference, say "Unknown property/value"
+            but still show the numbers
+
+            5. Parse **Little-Endian** correctly: bytes [1, 0, 0, 0] = value 1, NOT
+            256
+
+            '
+        - id: 7d8e9f10-404b-5c13-c4f5-d4a6b7c8d9e1
+          role: user
+          text: 'Context from Bragi Protocol documentation:
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            Code execution result:
+
+            <code_result>
+
+            {{#1764667588428.result#}}
+
+            </code_result>
+
+
+            User''s original query: {{#sys.query#}}
+
+
+            Based on the code result and context, provide a detailed, human-readable
+            explanation of the command. Make sure to:
+
+            1. Look up the property name from context
+
+            2. Look up what the value means from context (e.g., for Operating mode:
+            1=Self-operated, 2=Host-controlled)
+
+            3. Explain the full meaning of the command'
+        selected: false
+        title: LLM Format Handler
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1764667609395'
+      position:
+        x: 1958.3177586940037
+        y: 308.80258733735576
+      positionAbsolute:
+        x: 1958.3177586940037
+        y: 308.80258733735576
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - lrVsZoxlrQmvotFA14U8duA5d1D5RhUKhVIALoygUX6bYRc1ys/vAt7kyPLXmrez
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          score_threshold: null
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-3-large
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 1
+            weight_type: customized
+        query_variable_selector:
+        - '1764667516204'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 90
+      id: '1764671173878'
+      position:
+        x: 1086.4236234410073
+        y: 30.087490590191862
+      positionAbsolute:
+        x: 1086.4236234410073
+        y: 30.087490590191862
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - lrVsZoxlrQmvotFA14U8duA5d1D5RhUKhVIALoygUX6bYRc1ys/vAt7kyPLXmrez
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-3-large
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 1
+            weight_type: customized
+        query_variable_selector:
+        - '1764667516204'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: Knowledge Retrieval for Parser
+        type: knowledge-retrieval
+      height: 90
+      id: '1764671173879'
+      position:
+        x: 1112.8669587519296
+        y: 238.49010665609717
+      positionAbsolute:
+        x: 1112.8669587519296
+        y: 238.49010665609717
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -234.66313914690033
+      y: 202.98174671499555
+      zoom: 0.6597539553864482
+  rag_pipeline_variables: []
